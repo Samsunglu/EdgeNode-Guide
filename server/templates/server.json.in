@@ -1,0 +1,97 @@
+{
+  "log": {
+    "disabled": false,
+    "level": "warn",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "cloudflare-doh",
+        "type": "https",
+        "server": "1.1.1.1"
+      },
+      {
+        "tag": "google-doh",
+        "type": "https",
+        "server": "8.8.8.8"
+      }
+    ],
+    "final": "cloudflare-doh",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-reality-in",
+      "listen": "0.0.0.0",
+      "listen_port": 443,
+      "users": [],
+      "tls": {
+        "enabled": true,
+        "server_name": "dl.google.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "dl.google.com",
+            "server_port": 443
+          },
+          "private_key": "@PRIVATE@",
+          "short_id": [
+            "@SHORT@"
+          ],
+          "max_time_difference": "1m"
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "default_domain_resolver": "cloudflare-doh",
+    "rules": [
+      {
+        "inbound": [
+          "vless-reality-in"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "vless-reality-in"
+        ],
+        "action": "resolve",
+        "strategy": "ipv4_only"
+      },
+      {
+        "inbound": [
+          "vless-reality-in"
+        ],
+        "ip_is_private": true,
+        "action": "reject"
+      },
+      {
+        "ip_cidr": [
+          "0.0.0.0/8",
+          "100.64.0.0/10",
+          "198.18.0.0/15",
+          "240.0.0.0/4",
+          "::/0",
+          "169.254.0.0/16",
+          "224.0.0.0/4",
+          "127.0.0.0/8"
+        ],
+        "action": "reject"
+      },
+      {
+        "protocol": "bittorrent",
+        "action": "reject"
+      }
+    ],
+    "final": "direct"
+  }
+}

@@ -1,0 +1,25 @@
+# Do not put generated profiles or executables in this repository.
+*.exe
+*.dll
+*.lnk
+*.zip
+*.pem
+*.key
+.env*
+*.yaml
+!server/compose.yaml
+*.yml
+*.json
+*.log
+*.pub
+*.pfx
+*.cer
+*.mobileconfig
+Profile.cs
+clients/
+private/
+.edgenode/
+Build-*/
+.DS_Store
+__pycache__/
+*.pyc

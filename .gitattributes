@@ -1,0 +1,8 @@
+* text=auto
+*.cs text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.in text eol=lf
+*.cmd text eol=crlf
+*.txt text eol=crlf
+*.ico binary
